@@ -15,4 +15,17 @@ public class Silnik extends Komponent{
     public int getObroty(){
         return obroty;
     }
+
+    public void zwiekszObroty(int delta) {
+        if (obroty > 0) {
+            this.obroty = Math.min(maxObroty, this.obroty + delta);
+        }
+    }
+
+    public void zmniejszObroty(int delta) {
+        if (obroty > 0) {
+            this.obroty = Math.max(0, this.obroty - delta);
+        }
+    }
 }
+

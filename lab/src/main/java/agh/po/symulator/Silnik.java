@@ -12,4 +12,7 @@ public class Silnik extends Komponent{
     public void zatrzymaj(){
         this.obroty=0;
     }
+    public int getObroty(){
+        return obroty;
+    }
 }

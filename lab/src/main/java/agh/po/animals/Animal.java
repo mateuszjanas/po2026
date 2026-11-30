@@ -6,4 +6,7 @@ public abstract class Animal {
     public abstract String getDescryption();
 
     public int getLegs(){return legs;}
+    public void makeSound() {
+        System.out.println("Zwierzę wydaje dźwięk");
+    }
 }

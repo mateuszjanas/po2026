@@ -5,6 +5,10 @@ public class Parrot extends Animal{
         legs=2;
         name="Parrot";
     }
+    @Override
+    public void makeSound() {
+        System.out.println("Kra kra!");
+    }
 
     public String getDescryption() {
         return "";

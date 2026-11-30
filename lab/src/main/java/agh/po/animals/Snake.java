@@ -6,6 +6,10 @@ public class Snake extends Animal {
         legs = 0;
         name = "Snake";
     }
+    @Override
+    public void makeSound() {
+        System.out.println("Sss...");
+    }
 
 
     public String getDescryption() {

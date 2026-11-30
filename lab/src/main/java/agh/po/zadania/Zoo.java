@@ -27,8 +27,12 @@ public class Zoo {
         int suma = 0;
         for (Animal animal : animals) {
             if (animal != null) {
-                suma += animal.getLegs();
+                int legs = animal.getLegs();
+                suma += legs;
+                System.out.println(animal.getDescryption());
+                animal.makeSound();
             }
+
         }
         return suma;
     }

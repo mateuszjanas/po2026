@@ -7,6 +7,10 @@ public class Dog extends Animal {
         name = "Dog";
     }
 
+    @Override
+    public void makeSound() {
+        System.out.println("Hau hau!");
+    }
 
     public String getDescryption() {
         return "";

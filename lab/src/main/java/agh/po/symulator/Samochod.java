@@ -5,11 +5,12 @@ public class Samochod {
     SkrzyniaBiegow skrzyniaBiegow;
     Sprzeglo sprzeglo;
     Pozycja pozycja;
-    private static double A= 0.005;
+    private static double A = 0.005;
+
     public Samochod(){
         this.silnik = new Silnik("Mercedes", "OM601");
-        this.skrzyniaBiegow = new SkrzyniaBiegow("Mercedes", "4-biegowa",this.sprzeglo);
         this.sprzeglo = new Sprzeglo("Sachs", "Standard");
+        this.skrzyniaBiegow = new SkrzyniaBiegow("Mercedes", "4-biegowa", this.sprzeglo);
         this.pozycja = new Pozycja(0, 0);
     }
 
@@ -26,17 +27,21 @@ public class Samochod {
     void wylacz(){
         silnik.zatrzymaj();
         sprzeglo.wcisnij();
-        int x=skrzyniaBiegow.getAktBieg();
-        for(int i=0;i<x;i++){
-            skrzyniaBiegow.ZmniejszBieg();
-        }
-        if(x==-1){
-            skrzyniaBiegow.ZwiekszBieg();
+        try {
+            int x = skrzyniaBiegow.getAktBieg();
+            for(int i=0;i<x;i++){
+                skrzyniaBiegow.ZmniejszBieg();
+            }
+            if(x==-1){
+                skrzyniaBiegow.ZwiekszBieg();
+            }
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
         }
         sprzeglo.zwolnij();
     }
     public double getAktPredkosc(){
-        return  A*silnik.getObroty()*skrzyniaBiegow.getAktPrzelozenie();
+        return A*silnik.getObroty()*skrzyniaBiegow.getAktPrzelozenie();
     }
     public void jedzDo(Pozycja cel){
         double dt=0.1;
@@ -47,7 +52,13 @@ public class Samochod {
                 break;
             }
             pozycja.przemiesc(dt,V,cel);
+            System.out.println(pozycja.getpozycja() + " | V=" + V);
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
+            }
         }
-
     }
 }
